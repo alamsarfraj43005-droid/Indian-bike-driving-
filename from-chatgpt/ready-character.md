@@ -50,6 +50,24 @@ The asset page states CC0 1.0 and explicitly allows commercial projects without 
 
 License reference: https://creativecommons.org/publicdomain/zero/1.0/
 
+## Specific single GLB inspected for City Ride India
+
+**Selected male candidate:** `rally_driver_man_01.glb`  
+**Direct GitHub file page:** https://github.com/kayquer/low-poly-characters-rigged-animated/blob/main/models/rally_driver_man_01.glb  
+**Direct raw download:** https://raw.githubusercontent.com/kayquer/low-poly-characters-rigged-animated/main/models/rally_driver_man_01.glb  
+**Creator:** Kayque Rotondo (kkyqr) · **License:** CC0 1.0.
+
+I fetched this exact GLB through the GitHub connector and inspected its binary glTF header and embedded JSON. Verified from the file itself:
+- Valid GLB magic `glTF`, GLB version 2, glTF asset version 2.0.
+- File size: 380,940 bytes (about 372 KiB).
+- One skin, one mesh, 21 nodes.
+- All 10 embedded animation clips are present: `acenar`, `andar`, `apontar`, `comemorar`, `correr`, `empurrar`, `parado`, `pular`, `sentar`, `torcer`.
+- Required mapping: `parado` = Idle, `andar` = Walk, `sentar` = Sit.
+
+**Appearance caveat:** This male file is a rally-driver avatar in the pack's retro low-poly style, not an everyday Indian civilian or realistic human. It is a practical ready-rigged test candidate, not a final art-direction match.
+
+**Download on Android:** Open the direct raw download link in Chrome. If it displays binary text or does not start a download, open the GitHub file page and use **Download raw file**. The direct download was not physically tested on an Android phone.
+
 ## Alternative: Vinish.dev rigged mannequin GLB
 
 **Page:** https://vinish.dev/free-3d-models/character-animations  
