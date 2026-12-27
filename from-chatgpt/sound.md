@@ -1,12 +1,10 @@
 let audioCtx, engine;
 function audio() {
   audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === "suspended") audioCtx.resume();
-  return audioCtx;
+  if (audioCtx.state === "suspended") audioCtx.resume(); return audioCtx;
 }
 function startEngine() {
-  const c = audio();
-  if (engine) return;
+  const c = audio(); if (engine) return;
   const filter = c.createBiquadFilter(), gain = c.createGain();
   filter.type = "lowpass"; filter.frequency.value = 850; gain.gain.value = 0.025;
   const low = c.createOscillator(), high = c.createOscillator();
