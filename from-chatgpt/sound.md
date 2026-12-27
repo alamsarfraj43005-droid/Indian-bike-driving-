@@ -8,14 +8,11 @@ function startEngine() {
   const c = audio();
   if (engine) return;
   const filter = c.createBiquadFilter(), gain = c.createGain();
-  filter.type = "lowpass"; filter.frequency.value = 850;
-  gain.gain.value = 0.025;
+  filter.type = "lowpass"; filter.frequency.value = 850; gain.gain.value = 0.025;
   const low = c.createOscillator(), high = c.createOscillator();
-  low.type = "sawtooth"; high.type = "square";
-  low.frequency.value = 38; high.frequency.value = 76;
+  low.type = "sawtooth"; high.type = "square"; low.frequency.value = 38; high.frequency.value = 76;
   low.connect(filter); high.connect(filter); filter.connect(gain).connect(c.destination);
-  low.start(); high.start();
-  engine = { low, high, gain };
+  low.start(); high.start(); engine = { low, high, gain };
 }
 function updateEngine(speedKmh) {
   startEngine();
