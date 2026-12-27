@@ -1,45 +1,35 @@
 # Vehicle Door + Enter Animation (Three.js r128)
 
-## Goal
-On **Enter**, open the driver door, move the character to the seat, play a sitting pose, then close the door. Keep the existing vehicle controller and physics unchanged.
+## Door pivot
+- Load with `GLTFLoader`; search `gltf.scene` recursively for door nodes (e.g. `Door_LF`, `door_driver`).
+- Place the door mesh under an `Object3D` pivot at its hinge, preserving its world transform. Rotate local Y about 0.9–1.2 rad; verify axis, side and sign per model.
+- **No separate door in GLB:** a merged body mesh cannot rotate only its door faces via node transform. Best fix: split door faces in Blender, set origin at hinge, export GLB again.
+- Runtime fallback: add a separate door-panel mesh under a hinge pivot and match paint/material, size and outline. This is an approximation; never rotate the whole car body as a fake door.
 
-## 1. Find or create a door pivot
-- Load the vehicle with `GLTFLoader`; inspect `gltf.scene` recursively for door nodes (for example `Door_LF`, `door_driver`).
-- Put the door mesh under an `Object3D` pivot placed at the real hinge. Keep the mesh's world transform when re-parenting.
-- Rotate the pivot around local Y (usually about 0.9–1.2 radians); check the model's axis and hinge side rather than assuming the sign.
+## Enter sequence
+1. On **Enter**, lock walking/vehicle input and guard against repeated presses.
+2. Open door pivot with an eased tween (~350 ms).
+3. Move character along a path to the doorway, then seat target; rotate toward cabin.
+4. Play available sit/enter GLB clip; otherwise blend to a sitting pose. Hide character only after reaching seat if it cannot fit inside.
+5. Attach seated character to a seat `Object3D` so it follows vehicle motion (or keep world-space if suspension looks wrong).
+6. Close door, switch camera to driving view, then enable vehicle controls. Keep existing vehicle physics/controller unchanged.
 
-## 2. GLB has no separate door
-A merged body mesh cannot have only its door region rotated by changing a node transform.
-- **Best:** split the door faces into a separate mesh in Blender, set the origin at the hinge, export again as GLB.
-- **Runtime fallback:** add a simple door-panel mesh as a child of a hinge pivot; match the car's paint material, dimensions and door outline. This is an approximation, not the original door geometry.
-- Do not rotate the whole car body or pretend a merged mesh has an independently animated door.
-
-## 3. Character entry sequence
-1. Save the character's current transform; disable walking input and vehicle input.
-2. Open door pivot with a short eased tween (about 350 ms).
-3. Move the character along a path to a seat-side entry point, then to the seat target; rotate toward the cabin.
-4. Play the GLB's sit/enter clip if available; otherwise blend to a sitting pose. Hide the character only after it reaches the seat if the model cannot fit inside.
-5. Attach the seated character to a seat `Object3D` (or keep it in world space if vehicle suspension is not inherited).
-6. Close the door, enable vehicle control, and switch camera to the driving view.
-
-## 4. Minimal pivot animation
+## Minimal door tween
 ```js
-function rotateDoor(doorPivot, open, duration = 350) {
-  const from = doorPivot.rotation.y;
-  const to = open ? 1.05 : 0; // verify sign/angle per model
+function rotateDoor(pivot, open, duration = 350) {
+  const from = pivot.rotation.y, to = open ? 1.05 : 0;
   const start = performance.now();
   function tick(now) {
     const t = Math.min(1, (now - start) / duration);
     const eased = t * t * (3 - 2 * t);
-    doorPivot.rotation.y = from + (to - from) * eased;
+    pivot.rotation.y = from + (to - from) * eased;
     if (t < 1) requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 }
 ```
 
-## 5. Safety checks
-- Guard against repeated Enter presses while the sequence is running.
-- If the vehicle/door/seat node is missing, use a clear fallback (instant enter or no door animation); never crash.
-- Test both driver sides, different vehicle scales, mobile touch input, and door clipping.
-- Reset character, door angle, input locks and camera correctly on Exit.
+## Checks
+- If door/seat node is missing, safely use instant enter or skip door animation; never crash.
+- Test both driver sides, vehicle scales, door clipping and mobile touch.
+- On **Exit**, reset door angle, character transform, camera and input locks.
