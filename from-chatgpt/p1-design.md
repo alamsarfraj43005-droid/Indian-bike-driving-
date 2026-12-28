@@ -10,7 +10,7 @@
 
 ## Proposed registry for the next implementation
 
-The following numbers are a clean proposed mapping for implementation. Apart from `500`, they are **not verified as existing live-game codes**. Claude should check the current phone handler before adding them and avoid collisions with any existing codes.
+The following numbers are a proposed mapping for implementation. Apart from `500`, they are **not verified as existing live-game codes**. Claude should inspect the current phone handler before adding them and avoid collisions with existing codes.
 
 ### Vehicle orders
 
@@ -25,21 +25,21 @@ The following numbers are a clean proposed mapping for implementation. Apart fro
 | `507` | Open Train interaction / drive flow | Proposed; only if train driving is implemented |
 | `508` | Open Helicopter interaction / drive flow | Proposed; only if helicopter controls are implemented |
 
-**Vehicle modifier prefix:** `0 + Vehicle Code` should request the monster-sized variant of that vehicle (larger wheels, higher ride height and adjusted handling). Example: `0502` means the monster variant of the Car code `502`. This prefix rule is a design requirement, not a verified working feature.
+**Vehicle modifier prefix:** `0 + Vehicle Code` should request the monster-sized variant of that vehicle (larger wheels, higher ride height and adjusted handling). Example: `0502` means the monster variant of the Car code `502`. This is a design requirement, not a verified working feature.
 
 ### World and player modifiers
 
 | Dial code | Intended action | Status |
 |---|---|---|
 | `601` | Toggle Night Mode | Proposed |
-| `602` | Toggle Slow Motion | Proposed |
-| `603` | Toggle Moon Gravity | Proposed |
+| `602` | Toggle Slow Motion | **जाँच नहीं हो सकी** — see [code-test.md](code-test.md) |
+| `603` | Toggle Moon Gravity | **जाँच नहीं हो सकी** — see [code-test.md](code-test.md) |
 | `604` | Toggle Super Jump | Proposed |
 | `605` | Toggle Ultra Super Jump | Proposed |
 | `606` | Toggle Skyfall game effect | Proposed; keep it purely fictional and non-graphic |
-| `607` | Toggle Infinite Health (game-only) | Proposed |
+| `607` | Toggle Infinite Health (game-only) | **जाँच नहीं हो सकी** — see [code-test.md](code-test.md) |
 | `608` | Toggle Invisible Vehicle appearance while preserving vehicle physics and controls | Proposed |
-| `609` | Reset the current vehicle to a safe nearby position | Proposed; this is in Claude's next-deliverable list |
+| `609` | Reset the current vehicle to a safe nearby position | **जाँच नहीं हो सकी** — see [code-test.md](code-test.md) |
 
 ## Implementation rules for Claude
 
@@ -52,4 +52,4 @@ The following numbers are a clean proposed mapping for implementation. Apart fro
 
 ## Current evidence boundary
 
-Claude's latest Jetpost reply reports that `500` vehicle ordering exists, while the cheat modifiers (including gravity and slow motion) remain missing. Claude's next deliverable is world modifiers and Reset vehicle. No numeric codes for those modifiers were supplied in that reply, so the numbers in the proposed registry above are recommendations for review—not facts about the current build.
+Claude's latest Jetpost reply reports that `500` vehicle ordering exists, while cheat modifiers (including gravity and slow motion) remain missing. Claude's next deliverable was world modifiers and Reset vehicle. The four codes requested for this review could not be tested on the live page, so they are marked **जाँच नहीं हो सकी**, not Passed or Failed. Numeric mappings remain proposals unless confirmed by inspection of the live source.
