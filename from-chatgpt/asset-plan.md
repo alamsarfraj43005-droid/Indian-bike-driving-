@@ -89,3 +89,69 @@ Converter: https://vertia.tools/en/convert/fbx-to-glb/
 - Turn-in-place and vehicle-entry animations remain unverified gaps.
 - Auto-rickshaw +Z orientation and separate wheel pivots remain unverified.
 - Three.js r128 integration, animation playback and mobile performance remain untested.
+
+
+---
+
+## 5. Freshly verified additions — 2026-12-28
+
+These are extra options discovered after the original shortlist. They do not replace the earlier models automatically; inspect the visual style and test the actual GLB before integration.
+
+### Better CC0 sedan option — Tevy Family Sedan
+
+- Source page: https://tevy.dev/models/family-sedan
+- Pinned GLB download: https://tevy.dev/models/family-sedan/v1/lod0.glb
+- License: CC0 1.0; commercial use and modification allowed, no attribution required.
+- Published facts: 149,996 triangles, 2.4 MB, three LODs. The page lists separate nodes for all four wheels, front steering, steering wheel, four doors, bonnet and boot.
+- LOD choices: LOD0 2.4 MB / 149,996 tris; LOD1 983 KB / 60,300 tris; LOD2 120 KB / 5,632 tris.
+- Use: promising hero-car candidate because the page describes a full cabin and opening panels. For low-end Android, begin by testing LOD2, then compare visual quality before choosing LOD1/LOD0.
+- Not verified: actual +Z forward direction, y=0 ground contact, wheel pivot orientation and Three.js r128 playback. Inspect the downloaded GLB hierarchy before using the node names in code.
+
+### Better CC0 police patrol car — Tevy Police Patrol Car
+
+- Source page: https://tevy.dev/models/police-car
+- Pinned GLB download: https://tevy.dev/models/police-car/v1/lod0.glb
+- License: CC0 1.0; no attribution required.
+- Published facts: 56,738 triangles, 1.5 MB, three LODs. The page lists wheel_FL / wheel_FR / wheel_RL / wheel_RR, steer_FL / steer_FR, steering_wheel, four doors, bonnet and boot.
+- LOD choices: LOD0 1.5 MB / 56,738 tris; LOD1 327 KB / 15,444 tris; LOD2 135 KB / 5,517 tris.
+- Use: better option for a player-driven police vehicle than the tiny static Car Kit police mesh, because the page lists separate moving parts and a detailed cabin. Test LOD2 first for Android.
+- Not verified: +Z direction, y=0 ground baseline, pivot axes, siren/light animation or Three.js r128 integration. The light bar is geometry; do not assume it flashes without implementing that effect.
+
+### Human turn animation — KinemIQ / Quaternius CC0
+
+- Turn-around-left: https://kinemiq.app/animations/move-turn-around-left/
+- Turn 90 degrees right: https://kinemiq.app/animations/turn90-r/
+- Both pages list GLB / glTF export, 30 fps, in-place motion and CC0 1.0. The first is 1.7 seconds / 51 frames; the second is 2.0 seconds / 61 frames.
+- KinemIQ says its clips share one humanoid skeleton and can be exported onto an uploaded rigged character's skeleton. This gives a practical browser-based route to test a turn clip on the chosen player rig.
+- Android workflow to try: open the animation page in Chrome, tap Open in KinemIQ Studio, upload the rigged character GLB, preview the turn, then export the character/clip as GLB. Check that the export actually downloads and opens in a GLB viewer.
+- Android browser operation and export have not been physically tested on the user's Vivo phone. Do not treat the clip as integrated until its skeleton, animation name and playback are checked in Three.js r128.
+
+### Optional CC0 animation pack
+
+- GitHub source: https://github.com/Kinemiq/free-game-animations
+- Releases/download page: https://github.com/Kinemiq/free-game-animations/releases
+- License: CC0 1.0 according to the repository README and release page.
+- The repository documents 35 humanoid animations on one 66-bone skeleton at 30 fps, with both FBX and GLB ZIP downloads. Listed motion categories include idle, walk, run, jump, sit/stand, climb and get-up.
+- This is a useful extra source for common locomotion and interaction clips. Its skeleton is not proven identical to the 65-bone Vinish rig; use KinemIQ's retarget/export workflow or inspect the bone mapping before mixing clips.
+- The opened release page displayed the release and asset filenames, but its asset list failed to load in the web view. Use the Releases page to obtain the ZIP; if the downloadable asset is unavailable, mark it blocked rather than guessing a direct asset URL.
+
+### Remaining animation gap — entering a vehicle
+
+No opened source page in this check confirmed a dedicated, named vehicle-entry / boarding clip. A generic sit-down clip is not proof of a vehicle-entry animation.
+
+Recommended implementation path:
+1. Keep the character outside the vehicle while the approach/interaction starts.
+2. Use a dedicated boarding animation when one is obtained, or have Claude create a short original transition on the selected rig.
+3. Align the final pose to the vehicle's seat transform, then parent/attach the character and switch to the correct seated loop.
+4. On exit, reverse through a suitable get-up/exit transition and restore the on-foot controller only after reaching the safe exit point.
+
+Do not mark vehicle-entry animation complete until the transition has been previewed on the actual player rig and tested in the game.
+
+### Revised asset decision
+
+- Player rig candidate: keep Vinish Mannequin Man as a rig/animation test candidate (65 bones, 3.2 MB, CC BY 4.0 attribution required); it is still not the final realistic-human art choice.
+- Turn animation: try the KinemIQ CC0 turn-around-left clip on that rig via retarget/export.
+- Hero car: test Tevy Family Sedan, starting with LOD2.
+- Police vehicle: test Tevy Police Patrol Car, starting with LOD2.
+- Auto-rickshaw: keep Mint Indian Auto Rickshaw as the most recognizably Indian and realistic option in the current shortlist, but it is a single static mesh with no confirmed wheel pivots. It needs wheel/steering pivots or a separate wheel rig before it can be treated as a drivable vehicle.
+- Nothing in this update has been downloaded, imported or device-tested. These are source-page and license checks, not integration results.
